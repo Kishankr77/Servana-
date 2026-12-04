@@ -10,7 +10,9 @@ export function formatAmount(value, unit = '') {
 
 export function formatDate(value) {
   if (!value) return '—'
-  return new Date(value).toLocaleDateString('en-IN', {
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return '—'
+  return date.toLocaleDateString('en-IN', {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
@@ -20,6 +22,7 @@ export function formatDate(value) {
 export function formatRelative(value) {
   if (!value) return '—'
   const difference = Date.now() - new Date(value).getTime()
+  if (Number.isNaN(difference)) return '—'
   const minutes = Math.floor(difference / 60000)
   if (minutes < 1) return 'Just now'
   if (minutes < 60) return `${minutes}m ago`
