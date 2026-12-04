@@ -149,7 +149,7 @@ export default function Navbar({ compact = false, variant = 'default' }) {
             <div
               id="landing-menu"
               aria-hidden={!open}
-              className={`nav-dropdown absolute right-0 top-[calc(100%+14px)] w-64 origin-top-right overflow-hidden rounded-2xl p-2 transition-all duration-300 ease-out ${
+              className={`nav-dropdown absolute right-0 top-[calc(100%+14px)] max-h-[calc(100dvh-6rem)] w-64 max-w-[calc(100vw-4rem)] origin-top-right overflow-x-hidden overflow-y-auto overscroll-contain rounded-2xl p-2 transition-all duration-300 ease-out ${
                 open
                   ? 'pointer-events-auto visible translate-y-0 scale-100 opacity-100'
                   : 'pointer-events-none invisible -translate-y-1 scale-95 opacity-0'
