@@ -17,30 +17,47 @@ export default function AnimatedBackground() {
     const node = backgroundRef.current
     if (!node) return undefined
 
-    const canTrackPointer =
-      window.matchMedia('(pointer: fine)').matches &&
-      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-    if (!canTrackPointer) return undefined
-
+    const finePointer = window.matchMedia('(pointer: fine)')
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     let frame = 0
+    let x = 0
+    let y = 0
 
     const handlePointerMove = (event) => {
+      x = event.clientX
+      y = event.clientY
       if (frame) return
       frame = window.requestAnimationFrame(() => {
         frame = 0
-        const x = (event.clientX / window.innerWidth) * 100
-        const y = (event.clientY / window.innerHeight) * 100
-        node.style.setProperty('--pointer-x', `${x}%`)
-        node.style.setProperty('--pointer-y', `${y}%`)
+        node.style.setProperty('--pointer-x', `${(x / window.innerWidth) * 100}%`)
+        node.style.setProperty('--pointer-y', `${(y / window.innerHeight) * 100}%`)
       })
     }
 
-    window.addEventListener('pointermove', handlePointerMove, { passive: true })
-
-    return () => {
+    const stopTracking = () => {
       window.removeEventListener('pointermove', handlePointerMove)
       if (frame) window.cancelAnimationFrame(frame)
+      frame = 0
+    }
+
+    const updateTracking = () => {
+      if (finePointer.matches && !reducedMotion.matches) {
+        window.addEventListener('pointermove', handlePointerMove, { passive: true })
+      } else {
+        stopTracking()
+        node.style.removeProperty('--pointer-x')
+        node.style.removeProperty('--pointer-y')
+      }
+    }
+
+    updateTracking()
+    finePointer.addEventListener('change', updateTracking)
+    reducedMotion.addEventListener('change', updateTracking)
+
+    return () => {
+      finePointer.removeEventListener('change', updateTracking)
+      reducedMotion.removeEventListener('change', updateTracking)
+      stopTracking()
     }
   }, [])
 
