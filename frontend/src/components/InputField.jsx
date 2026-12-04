@@ -14,10 +14,13 @@ export default function InputField({
   multiline = false,
   rows = 4,
   className = '',
+  'aria-describedby': describedBy,
   ...props
 }) {
   const generatedId = useId()
   const fieldId = id || name || generatedId
+  const descriptionId = `${generatedId}-description`
+  const descriptionIds = [describedBy, (error || hint) && descriptionId].filter(Boolean).join(' ')
   const [visible, setVisible] = useState(false)
   const isPassword = type === 'password'
   const inputType = isPassword && visible ? 'text' : type
@@ -36,7 +39,7 @@ export default function InputField({
       {label && (
         <label htmlFor={fieldId} className="field-label">
           {label}
-          {required && <span className="ml-0.5 text-rose-500">*</span>}
+          {required && <span aria-hidden="true" className="ml-0.5 text-rose-500">*</span>}
         </label>
       )}
 
@@ -54,6 +57,8 @@ export default function InputField({
             name={name}
             rows={rows}
             aria-invalid={Boolean(error)}
+            aria-required={required || undefined}
+            aria-describedby={descriptionIds || undefined}
             className={`${controlClass} resize-none leading-6`}
             {...props}
           />
@@ -63,6 +68,8 @@ export default function InputField({
             name={name}
             type={inputType}
             aria-invalid={Boolean(error)}
+            aria-required={required || undefined}
+            aria-describedby={descriptionIds || undefined}
             className={controlClass}
             {...props}
           />
@@ -81,12 +88,12 @@ export default function InputField({
       </div>
 
       {error ? (
-        <p className="mt-1.5 flex items-center gap-1 text-xs font-medium text-rose-600">
-          <AlertCircle className="h-3.5 w-3.5" />
+        <p id={descriptionId} className="mt-1.5 flex items-center gap-1 text-xs font-medium text-rose-600">
+          <AlertCircle aria-hidden="true" className="h-3.5 w-3.5" />
           {error}
         </p>
       ) : hint ? (
-        <p className="mt-1.5 text-xs text-slate-400">{hint}</p>
+        <p id={descriptionId} className="mt-1.5 text-xs text-slate-400">{hint}</p>
       ) : null}
     </div>
   )
