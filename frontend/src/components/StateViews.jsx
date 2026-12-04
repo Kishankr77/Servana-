@@ -5,10 +5,10 @@ export function LoadingState({ label = 'Loading local results…' }) {
   return (
     <div className="card p-8" role="status" aria-live="polite">
       <div className="flex items-center gap-3 text-sm font-semibold text-navy-800">
-        <Loader2 className="h-5 w-5 animate-spin text-teal-600" />
+        <Loader2 aria-hidden="true" className="h-5 w-5 text-teal-600 motion-safe:animate-spin" />
         {label}
       </div>
-      <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div aria-hidden="true" className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {[0, 1, 2].map((item) => (
           <div key={item} className="space-y-3 rounded-2xl border border-slate-100 p-4">
             <div className="skeleton h-11 w-11 rounded-full" />
