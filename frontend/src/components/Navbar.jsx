@@ -44,7 +44,11 @@ export default function Navbar({ compact = false, variant = 'default' }) {
     }
 
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape') setOpen(false)
+      if (event.key !== 'Escape') return
+      if (menuRef.current?.contains(document.activeElement)) {
+        menuRef.current.querySelector('[aria-controls="landing-menu"]')?.focus()
+      }
+      setOpen(false)
     }
 
     document.addEventListener('mousedown', handlePointerDown)
@@ -97,6 +101,7 @@ export default function Navbar({ compact = false, variant = 'default' }) {
                 <Link
                   key={link.label}
                   to={link.to}
+                  aria-current={active ? (link.to === '/' ? 'page' : 'location') : undefined}
                   className={`group relative isolate rounded-full px-4 py-2 text-[13px] font-semibold transition-colors duration-300 ${
                     active ? 'text-white' : 'text-white/60 hover:text-white'
                   }`}
@@ -162,6 +167,7 @@ export default function Navbar({ compact = false, variant = 'default' }) {
                       key={link.label}
                       to={link.to}
                       onClick={() => setOpen(false)}
+                      aria-current={isActive(link.to) ? (link.to === '/' ? 'page' : 'location') : undefined}
                       className={`rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
                         isActive(link.to)
                           ? 'border border-teal-300/20 bg-white/[0.07] text-teal-200'
