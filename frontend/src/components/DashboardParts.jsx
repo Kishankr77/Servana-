@@ -136,7 +136,13 @@ export function ProfileCompletion({ completion, profilePath }) {
         </div>
       </div>
       <div className="p-5 sm:p-6">
-        <div className="h-2 overflow-hidden rounded-full bg-slate-100">
+        <div
+          role="progressbar"
+          aria-label="Profile completion"
+          aria-valuenow={completion.percent}
+          aria-valuetext={`${completion.completed} of ${completion.total} fields completed`}
+          className="h-2 overflow-hidden rounded-full bg-slate-100"
+        >
           <div
             className="h-full rounded-full bg-gradient-to-r from-teal-500 to-teal-700 transition-all duration-500"
             style={{ width: `${completion.percent}%` }}
