@@ -88,6 +88,8 @@ export default function SearchBar({
             <span className="sr-only">{field.label}</span>
             <input
               type="text"
+              inputMode={field.name === 'pincode' ? 'numeric' : undefined}
+              autoComplete={field.name === 'pincode' ? 'postal-code' : undefined}
               name={field.name}
               value={values[field.name]}
               onChange={update}
