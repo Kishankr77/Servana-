@@ -27,7 +27,7 @@ Dependency sources: `backend/requirements.txt` and `frontend/package.json`.
 ## Folder Structure
 
 ```text
-E:\Servana1\
+Servana-/
 ├─ backend\
 │  ├─ config\            # settings.py, urls.py, health.py, wsgi.py, asgi.py
 │  ├─ accounts\          # users, profiles, JWT auth, role dashboards, messaging
@@ -70,7 +70,7 @@ E:\Servana1\
 PowerShell (Windows):
 
 ```powershell
-cd E:\Servana1\backend
+cd backend
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -118,8 +118,8 @@ These values must match `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST` and `DB_P
 PowerShell (Windows):
 
 ```powershell
-cd E:\Servana1\frontend
-npm install
+cd frontend
+npm ci
 Copy-Item .env.example .env
 ```
 
@@ -127,7 +127,7 @@ Linux/macOS equivalent:
 
 ```bash
 cd frontend
-npm install
+npm ci
 cp .env.example .env
 ```
 
@@ -166,7 +166,7 @@ Payment behaviour: `RAZORPAY_MODE` defaults to `TEST`, and TEST is also the fall
 
 ## Migration Commands
 
-Migration files are committed under each app's `migrations/` folder. From `E:\Servana1\backend` (with the virtual environment active):
+Migration files are committed under each app's `migrations/` folder. From `backend/` (with the virtual environment active):
 
 ```powershell
 python manage.py makemigrations    # only after changing models
@@ -179,7 +179,7 @@ Use `python manage.py showmigrations` to inspect state. Do not run `makemigratio
 
 ## Run Commands
 
-Backend — start from `E:\Servana1\backend`:
+Backend — start from `backend/`:
 
 ```powershell
 python manage.py runserver 0.0.0.0:8000 --noreload
@@ -187,7 +187,7 @@ python manage.py runserver 0.0.0.0:8000 --noreload
 
 The `--noreload` form is the known-working development command.
 
-Frontend — start **directly** from `E:\Servana1\frontend`:
+Frontend — start **directly** from `frontend/`:
 
 ```powershell
 node .\node_modules\vite\bin\vite.js --host 0.0.0.0
@@ -244,7 +244,7 @@ Private endpoints require authentication and role/participant permissions from t
 With PostgreSQL running and migrations applied:
 
 ```powershell
-cd E:\Servana1\backend
+cd backend
 python manage.py seed_demo
 ```
 
