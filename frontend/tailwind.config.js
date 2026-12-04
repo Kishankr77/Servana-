@@ -4,6 +4,17 @@ export default {
   theme: {
     extend: {
       colors: {
+        ink: {
+          DEFAULT: 'var(--servana-bg)',
+          soft: 'var(--servana-bg-soft)',
+          deep: 'var(--servana-navy)',
+        },
+        brand: {
+          teal: 'var(--servana-teal)',
+          turquoise: 'var(--servana-turquoise)',
+          cyan: 'var(--servana-cyan)',
+          blue: 'var(--servana-blue)',
+        },
         navy: {
           950: '#06101F',
           900: '#0A1A2F',

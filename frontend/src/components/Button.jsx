@@ -11,6 +11,10 @@ const variants = {
   light:
     'bg-white/10 text-white ring-1 ring-inset ring-white/25 hover:bg-white/20 focus-visible:outline-white',
   soft: 'bg-teal-50 text-teal-700 hover:bg-teal-100 focus-visible:outline-teal-500',
+  premium:
+    'bg-gradient-to-r from-teal-400 via-teal-300 to-cyan-300 text-[#031014] shadow-[0_0_40px_-10px_rgba(45,212,191,0.65)] hover:brightness-110 hover:shadow-[0_0_55px_-8px_rgba(45,212,191,0.8)] focus-visible:outline-teal-300',
+  glass:
+    'border border-white/15 bg-white/[0.06] text-white backdrop-blur-md hover:border-teal-300/35 hover:bg-white/[0.1] focus-visible:outline-teal-300',
 }
 
 const sizes = {
@@ -31,7 +35,7 @@ export default function Button({
   ...props
 }) {
   const classes = [
-    'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60',
+    'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 active:scale-[0.985] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60',
     variants[variant] || variants.primary,
     sizes[size] || sizes.md,
     fullWidth ? 'w-full' : '',

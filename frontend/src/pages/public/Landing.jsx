@@ -2,7 +2,6 @@ import { useNavigate } from 'react-router-dom'
 import {
   ArrowRight,
   BadgeCheck,
-  BriefcaseBusiness,
   CheckCircle2,
   Globe2,
   Handshake,
@@ -23,24 +22,16 @@ import Navbar from '../../components/Navbar'
 import Footer from '../../components/Footer'
 import Button from '../../components/Button'
 import SearchBar from '../../components/SearchBar'
-import CategoryCard from '../../components/CategoryCard'
-import WorkerCard from '../../components/WorkerCard'
-import JobCard from '../../components/JobCard'
 import ProfileAvatar from '../../components/ProfileAvatar'
+import AnimatedBackground from '../../components/landing/AnimatedBackground'
+import ScrollReveal from '../../components/landing/ScrollReveal'
+import GlassCard from '../../components/landing/GlassCard'
+import SectionHeading from '../../components/landing/SectionHeading'
+import HeroPreview from '../../components/landing/HeroPreview'
+import LandingCategoryCard from '../../components/landing/LandingCategoryCard'
+import LandingWorkerCard from '../../components/landing/LandingWorkerCard'
+import LandingJobCard from '../../components/landing/LandingJobCard'
 import { categories, jobs, testimonials, workers } from '../../data/demoData'
-
-function SectionHeading({ eyebrow, title, description, action }) {
-  return (
-    <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-      <div className="max-w-2xl">
-        <span className="eyebrow">{eyebrow}</span>
-        <h2 className="heading-lg mt-3 text-balance">{title}</h2>
-        {description && <p className="muted mt-3 max-w-xl">{description}</p>}
-      </div>
-      {action}
-    </div>
-  )
-}
 
 const steps = [
   {
@@ -118,281 +109,275 @@ export default function Landing() {
   }
 
   return (
-    <div className="min-h-screen bg-white">
-      <Navbar />
+    <div className="landing-shell relative min-h-screen overflow-x-clip">
+      <AnimatedBackground />
+      <Navbar variant="landing" />
 
-      <main>
+      <main className="relative z-10">
         {/* Hero */}
-        <section className="relative overflow-hidden bg-navy-950 pb-32 pt-14 text-white sm:pt-20">
-          <div className="bg-grid absolute inset-0 opacity-60" aria-hidden="true" />
-          <div
-            className="absolute -left-40 top-10 h-[420px] w-[420px] rounded-full bg-teal-500/20 blur-[120px]"
-            aria-hidden="true"
-          />
-          <div
-            className="absolute -right-24 top-1/3 h-[360px] w-[360px] rounded-full bg-teal-400/10 blur-[110px]"
-            aria-hidden="true"
-          />
-
-          <div className="container-x relative grid items-center gap-16 lg:grid-cols-[1.05fr_0.95fr]">
-            <div className="animate-fade-up">
-              <span className="pill bg-white/10 text-teal-200 ring-1 ring-inset ring-white/15">
-                <Sparkles className="h-3.5 w-3.5" />
-                Hyperlocal workforce marketplace
-              </span>
-
-              <h1 className="mt-7 font-display text-[2.6rem] font-extrabold leading-[1.08] tracking-tight text-balance sm:text-6xl lg:text-[4rem]">
-                Find the Right People.
-                <br />
-                <span className="bg-gradient-to-r from-teal-300 via-teal-400 to-emerald-300 bg-clip-text text-transparent">
-                  Get Your Work Done.
+        <section className="relative pb-28 pt-32 sm:pb-32 sm:pt-36 lg:pb-36 lg:pt-40">
+          <div className="container-x grid grid-cols-1 items-center gap-16 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12">
+            <div>
+              <ScrollReveal>
+                <span className="pill border border-teal-300/20 bg-teal-400/10 text-teal-200 shadow-[0_0_35px_-12px_rgba(45,212,191,0.55)]">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  Hyperlocal workforce marketplace
                 </span>
-              </h1>
+              </ScrollReveal>
 
-              <p className="mt-6 max-w-2xl text-base leading-7 text-white/65 sm:text-lg">
-                Connect with trusted local workers, skilled professionals, and volunteers in your
-                neighbourhood. Hire talent or discover opportunities with Servana.
-              </p>
+              <ScrollReveal delay={80}>
+                <h1 className="mt-7 max-w-3xl font-display text-[2.65rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-white text-balance sm:text-6xl lg:text-[4rem]">
+                  Find the Right People.
+                  <br className="hidden sm:block" />{' '}
+                  <span className="text-gradient text-gradient--animated">Get Your Work Done.</span>
+                </h1>
+              </ScrollReveal>
 
-              <div className="mt-9 max-w-3xl">
-                <SearchBar onSearch={handleSearch} />
-                <p className="mt-3 flex items-center gap-2 text-[11px] text-white/40">
-                  <BadgeCheck className="h-3.5 w-3.5 text-teal-400" />
-                  Preview mode · the sample search uses demo listings only
+              <ScrollReveal delay={160}>
+                <p className="mt-6 max-w-xl text-base leading-7 text-slate-300/85 sm:text-lg">
+                  Connect with trusted local workers, skilled professionals, and volunteers in your
+                  neighbourhood. Hire talent or discover opportunities with Servana.
                 </p>
-              </div>
+              </ScrollReveal>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button to="/employer/find-workers" size="lg">
-                  Hire a Worker <ArrowRight className="h-4 w-4" />
-                </Button>
-                <Button to="/worker/find-work" size="lg" variant="light">
-                  Find Work <ArrowRight className="h-4 w-4" />
-                </Button>
-              </div>
-
-              <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-xs text-white/50">
-                <span className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-teal-400" /> No registration to browse
-                </span>
-                <span className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-teal-400" /> Local by design
-                </span>
-                <span className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-teal-400" /> Built for India
-                </span>
-              </div>
-            </div>
-
-            {/* Hero preview panel */}
-            <div className="relative mx-auto w-full max-w-lg">
-              <div
-                className="absolute -inset-8 rounded-[3rem] bg-teal-500/10 blur-3xl"
-                aria-hidden="true"
-              />
-              <div className="relative rounded-4xl border border-white/15 bg-white/10 p-5 shadow-lift backdrop-blur-xl sm:p-6">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-500/20 text-teal-300">
-                      <Users className="h-4 w-4" />
-                    </span>
-                    <div>
-                      <p className="text-sm font-bold">Live local matches</p>
-                      <p className="text-[11px] text-white/45">Indiranagar, Bengaluru</p>
-                    </div>
-                  </div>
-                  <span className="pill bg-teal-500/15 text-teal-200">Demo preview</span>
-                </div>
-
-                <div className="mt-5 space-y-3">
-                  {workers.slice(0, 3).map((worker) => (
-                    <div
-                      key={worker.id}
-                      className="flex items-center gap-3 rounded-2xl border border-white/10 bg-navy-900/60 p-3.5"
-                    >
-                      <ProfileAvatar
-                        name={worker.name}
-                        tone={worker.tone}
-                        size="md"
-                        online
-                        ring
-                      />
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-1.5">
-                          <p className="truncate text-sm font-bold">{worker.name}</p>
-                          {worker.verified && (
-                            <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-teal-400" />
-                          )}
-                        </div>
-                        <p className="truncate text-[11px] text-white/50">{worker.profession}</p>
-                      </div>
-                      <span className="flex shrink-0 items-center gap-1 rounded-lg bg-white/10 px-2 py-1 text-[11px] font-bold text-amber-300">
-                        <Star className="h-3 w-3 fill-current" /> {worker.rating}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-4 rounded-2xl bg-white p-4 text-navy-900">
-                  <div className="flex items-center gap-2 text-sm font-bold">
-                    <MapPin className="h-4 w-4 text-teal-600" />
-                    12 workers within 3 km
-                  </div>
-                  <div className="mt-3 flex gap-1.5">
-                    {[65, 90, 45, 78, 55, 72, 38].map((height, index) => (
-                      <span
-                        key={index}
-                        className="flex-1 rounded-full bg-teal-500/25"
-                        style={{ height: `${height / 12}px` }}
-                      />
-                    ))}
-                  </div>
-                  <p className="mt-3 text-[11px] text-slate-400">
-                    Sample visualisation · no live location data
+              <ScrollReveal delay={240}>
+                <div className="mt-9 max-w-2xl">
+                  <SearchBar onSearch={handleSearch} variant="landing" />
+                  <p className="mt-3 flex items-center gap-2 text-[11px] text-slate-500">
+                    <BadgeCheck className="h-3.5 w-3.5 text-teal-300" />
+                    Sign in to search · the talent preview shows sample profiles
                   </p>
                 </div>
-              </div>
+              </ScrollReveal>
 
-              <div className="absolute -bottom-20 -left-5 z-10 hidden animate-float items-center gap-3 rounded-2xl border border-white/10 bg-white p-4 text-navy-900 shadow-lift sm:flex">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
-                  <BriefcaseBusiness className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="font-display text-lg font-bold leading-none">4.9/5</p>
-                  <p className="mt-1 text-[11px] text-slate-400">Average local rating</p>
+              <ScrollReveal delay={320}>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Button to="/employer/find-workers" size="lg" variant="premium">
+                    Hire a Worker <ArrowRight className="h-4 w-4" />
+                  </Button>
+                  <Button to="/worker/find-work" size="lg" variant="glass">
+                    Find Work <ArrowRight className="h-4 w-4" />
+                  </Button>
                 </div>
-              </div>
+              </ScrollReveal>
+
+              <ScrollReveal delay={400}>
+                <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-xs text-slate-400">
+                  <span className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-teal-300" /> Preview without signing in
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-teal-300" /> Local by design
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-teal-300" /> Built for India
+                  </span>
+                </div>
+              </ScrollReveal>
             </div>
+
+            <ScrollReveal delay={240} className="relative">
+              <HeroPreview workers={workers} />
+            </ScrollReveal>
           </div>
+
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-[#050a12]"
+            aria-hidden="true"
+          />
         </section>
 
-        {/* Popular Categories */}
-        <section id="services" className="container-x py-20 sm:py-24">
-          <SectionHeading
-            eyebrow="Popular categories"
-            title="Every kind of local help, in one place"
-            description="Browse the services neighbours use most — from everyday home support to specialist skills."
-            action={
-              <Button to="/employer/find-workers" variant="outline" size="sm">
-                Explore all workers <ArrowRight className="h-4 w-4" />
-              </Button>
-            }
-          />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {categories.map((category) => (
-              <CategoryCard key={category.id} category={category} />
-            ))}
+        {/* Popular categories */}
+        <section id="services" className="relative py-20 sm:py-24 lg:py-28">
+          <div className="section-rule absolute inset-x-0 top-0" aria-hidden="true" />
+          <div className="container-x">
+            <ScrollReveal>
+              <SectionHeading
+                eyebrow="Popular categories"
+                title="Every kind of local help, in one place"
+                description="Browse the services neighbours use most — from everyday home support to specialist skills."
+                action={
+                  <Button to="/employer/find-workers" variant="glass" size="sm">
+                    Explore all workers <ArrowRight className="h-4 w-4" />
+                  </Button>
+                }
+              />
+            </ScrollReveal>
+
+            <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {categories.map((category, index) => (
+                <ScrollReveal key={category.id} delay={index * 70} className="h-full">
+                  <LandingCategoryCard category={category} index={index} />
+                </ScrollReveal>
+              ))}
+            </div>
           </div>
         </section>
 
         {/* How it works */}
-        <section id="how-it-works" className="border-y border-slate-100 bg-cloud py-20 sm:py-24">
-          <div className="container-x">
-            <SectionHeading
-              eyebrow="How Servana works"
-              title="From search to done, in four simple steps"
-              description="A straightforward flow designed for real neighbourhood work."
-            />
-            <div className="relative mt-12 grid gap-8 md:grid-cols-4">
-              <div className="absolute left-0 right-0 top-7 hidden h-px bg-gradient-to-r from-teal-200 via-teal-400 to-teal-200 md:block" />
-              {steps.map((step, index) => {
-                const Icon = step.icon
-                return (
-                  <div key={step.title} className="relative">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-teal-100 bg-white text-teal-700 shadow-soft">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <span className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-navy-900 text-[10px] font-bold text-white">
-                      0{index + 1}
-                    </span>
-                    <h3 className="mt-5 font-display text-base font-bold text-navy-900">
-                      {step.title}
-                    </h3>
-                    <p className="muted mt-2">{step.text}</p>
-                  </div>
-                )
-              })}
+        <section
+          id="how-it-works"
+          className="relative overflow-hidden py-20 sm:py-24 lg:py-28"
+        >
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-[#071321]/70 to-transparent"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute -right-32 top-1/3 h-80 w-80 rounded-full bg-teal-400/[0.07] blur-[100px]"
+            aria-hidden="true"
+          />
+          <div className="container-x relative">
+            <ScrollReveal>
+              <SectionHeading
+                eyebrow="How Servana works"
+                title="From search to done, in four simple steps"
+                description="A straightforward flow designed for real neighbourhood work."
+              />
+            </ScrollReveal>
+
+            <div className="relative mt-14">
+              <div
+                className="absolute left-7 top-4 h-[calc(100%-2rem)] w-px bg-gradient-to-b from-teal-300/40 via-white/10 to-transparent md:left-0 md:right-0 md:top-7 md:h-px md:w-auto md:bg-gradient-to-r"
+                aria-hidden="true"
+              />
+              <div className="grid grid-cols-1 gap-8 md:grid-cols-4 md:gap-6">
+                {steps.map((step, index) => {
+                  const Icon = step.icon
+                  return (
+                    <ScrollReveal key={step.title} delay={index * 90} className="relative">
+                      <div className="flex gap-4 md:block">
+                        <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-teal-300/20 bg-[#071321] text-teal-300 shadow-[0_0_40px_-14px_rgba(45,212,191,0.7)]">
+                          <Icon className="h-5 w-5" />
+                          <span className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full border border-white/10 bg-[#050a12] text-[10px] font-bold text-teal-200">
+                            0{index + 1}
+                          </span>
+                        </div>
+                        <div className="md:mt-6">
+                          <h3 className="font-display text-base font-bold text-white">
+                            {step.title}
+                          </h3>
+                          <p className="mt-2 text-sm leading-6 text-slate-400">{step.text}</p>
+                        </div>
+                      </div>
+                    </ScrollReveal>
+                  )
+                })}
+              </div>
             </div>
           </div>
         </section>
 
         {/* Featured workers */}
-        <section className="container-x py-20 sm:py-24">
-          <SectionHeading
-            eyebrow="Featured local workers"
-            title="Meet people making work happen nearby"
-            description="Sample profiles shown for the frontend preview."
-            action={
-              <Button to="/employer/find-workers" variant="outline" size="sm">
-                View all workers <ArrowRight className="h-4 w-4" />
-              </Button>
-            }
-          />
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {workers.slice(0, 3).map((worker) => (
-              <WorkerCard key={worker.id} worker={worker} showActions={false} />
-            ))}
+        <section className="relative py-20 sm:py-24 lg:py-28">
+          <div className="container-x">
+            <ScrollReveal>
+              <SectionHeading
+                eyebrow="Featured local workers"
+                title="Meet people making work happen nearby"
+                description="Sample profiles shown for the frontend preview."
+                action={
+                  <Button to="/employer/find-workers" variant="glass" size="sm">
+                    View all workers <ArrowRight className="h-4 w-4" />
+                  </Button>
+                }
+              />
+            </ScrollReveal>
+
+            <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {workers.slice(0, 3).map((worker, index) => (
+                <ScrollReveal key={worker.id} delay={index * 80} className="h-full">
+                  <LandingWorkerCard worker={worker} />
+                </ScrollReveal>
+              ))}
+            </div>
           </div>
         </section>
 
         {/* Latest jobs */}
-        <section className="bg-cloud py-20 sm:py-24">
-          <div className="container-x">
-            <SectionHeading
-              eyebrow="Latest job opportunities"
-              title="Fresh local work, posted recently"
-              description="Live opportunities from employers across nearby neighbourhoods."
-              action={
-                <Button to="/worker/find-work" variant="outline" size="sm">
-                  Browse all jobs <ArrowRight className="h-4 w-4" />
-                </Button>
-              }
-            />
-            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {jobs.slice(0, 3).map((job) => (
-                <JobCard key={job.id} job={job} showActions={false} />
+        <section className="relative overflow-hidden py-20 sm:py-24 lg:py-28">
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-[#071321]/60 to-transparent"
+            aria-hidden="true"
+          />
+          <div className="container-x relative">
+            <ScrollReveal>
+              <SectionHeading
+                eyebrow="Latest job opportunities"
+                title="Fresh local work, posted recently"
+                description="Sample opportunities shown for the frontend preview."
+                action={
+                  <Button to="/worker/find-work" variant="glass" size="sm">
+                    Browse all jobs <ArrowRight className="h-4 w-4" />
+                  </Button>
+                }
+              />
+            </ScrollReveal>
+
+            <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {jobs.slice(0, 3).map((job, index) => (
+                <ScrollReveal key={job.id} delay={index * 80} className="h-full">
+                  <LandingJobCard job={job} />
+                </ScrollReveal>
               ))}
             </div>
           </div>
         </section>
 
         {/* Why choose */}
-        <section className="container-x py-20 sm:py-24">
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="eyebrow justify-center">Why choose Servana</span>
-            <h2 className="heading-lg mt-3">Local connections, better outcomes</h2>
-            <p className="muted mx-auto mt-4 max-w-xl">
-              We focus on the details that matter when work happens close to home.
-            </p>
-          </div>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {whyItems.map((item) => {
-              const Icon = item.icon
-              return (
-                <div key={item.title} className="card p-6">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-5 font-display text-[15px] font-bold text-navy-900">
-                    {item.title}
-                  </h3>
-                  <p className="muted mt-2">{item.text}</p>
-                </div>
-              )
-            })}
+        <section className="relative py-20 sm:py-24 lg:py-28">
+          <div className="container-x">
+            <ScrollReveal>
+              <SectionHeading
+                align="center"
+                eyebrow="Why choose Servana"
+                title="Local connections, better outcomes"
+                description="We focus on the details that matter when work happens close to home."
+              />
+            </ScrollReveal>
+
+            <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {whyItems.map((item, index) => {
+                const Icon = item.icon
+                return (
+                  <ScrollReveal key={item.title} delay={index * 70} className="h-full">
+                    <GlassCard className="group flex h-full flex-col rounded-3xl p-6 hover:-translate-y-1">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-teal-300/20 bg-teal-400/10 text-teal-300 shadow-[0_0_30px_-12px_rgba(45,212,191,0.7)]">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <h3 className="mt-5 font-display text-[15px] font-bold text-white">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-6 text-slate-400">{item.text}</p>
+                      <div className="mt-auto pt-6">
+                        <div className="h-px w-full bg-gradient-to-r from-teal-300/40 to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
+                      </div>
+                    </GlassCard>
+                  </ScrollReveal>
+                )
+              })}
+            </div>
           </div>
         </section>
 
-        {/* Trusted professionals / About */}
-        <section id="about" className="relative overflow-hidden bg-navy-900 py-20 text-white sm:py-24">
-          <div className="bg-grid absolute inset-0 opacity-60" aria-hidden="true" />
-          <div className="container-x relative grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-            <div>
-              <span className="eyebrow text-teal-300">Trusted professionals</span>
-              <h2 className="mt-4 font-display text-3xl font-bold leading-tight sm:text-4xl">
+        {/* About */}
+        <section id="about" className="relative overflow-hidden py-20 sm:py-24 lg:py-28">
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-[#0b1929]/70 to-transparent"
+            aria-hidden="true"
+          />
+          <div className="bg-grid pointer-events-none absolute inset-0 opacity-20" aria-hidden="true" />
+          <div
+            className="pointer-events-none absolute -left-32 top-1/2 h-96 w-96 -translate-y-1/2 rounded-full bg-teal-400/10 blur-[120px]"
+            aria-hidden="true"
+          />
+          <div className="container-x relative grid grid-cols-1 gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+            <ScrollReveal>
+              <span className="eyebrow-dark">Trusted professionals</span>
+              <h2 className="mt-4 max-w-xl font-display text-3xl font-bold leading-[1.15] tracking-[-0.02em] text-white sm:text-4xl lg:text-[2.75rem]">
                 A neighbourhood network you can actually rely on
               </h2>
-              <p className="mt-5 max-w-xl text-sm leading-7 text-white/60">
+              <p className="mt-5 max-w-xl text-sm leading-7 text-slate-300/80 sm:text-base">
                 Servana is being built to make local work visible, fair and straightforward. We bring
                 employers and workers together around clear profiles, real skills and shared trust —
                 so opportunities stay close to where people live.
@@ -401,32 +386,31 @@ export default function Landing() {
                 {professions.map((profession) => (
                   <span
                     key={profession}
-                    className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/70"
+                    className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-slate-300 backdrop-blur-sm transition hover:border-teal-300/30 hover:text-teal-200"
                   >
                     {profession}
                   </span>
                 ))}
               </div>
-              <Button to="/register" variant="light" className="mt-9">
+              <Button to="/register" variant="premium" className="mt-9">
                 Join the network <ArrowRight className="h-4 w-4" />
               </Button>
-            </div>
+            </ScrollReveal>
 
             <div className="grid grid-cols-2 gap-4">
               {trustStats.map((stat, index) => {
                 const Icon = [Users, MapPin, Star, Globe2][index]
                 return (
-                  <div
-                    key={stat.label}
-                    className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur"
-                  >
-                    <Icon className="h-5 w-5 text-teal-300" />
-                    <p className="mt-6 font-display text-3xl font-bold">{stat.value}</p>
-                    <p className="mt-1 text-xs text-white/50">{stat.label}</p>
-                  </div>
+                  <ScrollReveal key={stat.label} delay={index * 80} className="h-full">
+                    <GlassCard className="h-full rounded-3xl p-6">
+                      <Icon className="h-5 w-5 text-teal-300" />
+                      <p className="mt-6 font-display text-3xl font-bold text-white">{stat.value}</p>
+                      <p className="mt-1 text-xs text-slate-400">{stat.label}</p>
+                    </GlassCard>
+                  </ScrollReveal>
                 )
               })}
-              <p className="col-span-2 text-[11px] text-white/30">
+              <p className="col-span-2 text-[11px] text-slate-500">
                 Numbers are illustrative sample data for frontend development.
               </p>
             </div>
@@ -434,61 +418,79 @@ export default function Landing() {
         </section>
 
         {/* Testimonials */}
-        <section id="testimonials" className="container-x py-20 sm:py-24">
-          <SectionHeading
-            eyebrow="Testimonials"
-            title="What local users are saying"
-            description="Example quotes created for interface preview only."
-          />
-          <div className="mt-10 grid gap-5 lg:grid-cols-3">
-            {testimonials.map((item) => (
-              <figure key={item.name} className="card flex flex-col p-6">
-                <Quote className="h-7 w-7 text-teal-200" />
-                <div className="mt-4 flex gap-0.5 text-amber-400">
-                  {[0, 1, 2, 3, 4].map((star) => (
-                    <Star key={star} className="h-3.5 w-3.5 fill-current" />
-                  ))}
-                </div>
-                <blockquote className="mt-4 flex-1 text-sm leading-6 text-navy-800">
-                  “{item.quote}”
-                </blockquote>
-                <figcaption className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-5">
-                  <ProfileAvatar name={item.name} tone={item.tone} size="sm" />
-                  <div>
-                    <p className="text-[13px] font-bold text-navy-900">{item.name}</p>
-                    <p className="text-[11px] text-slate-400">{item.role}</p>
-                  </div>
-                </figcaption>
-              </figure>
-            ))}
+        <section id="testimonials" className="relative py-20 sm:py-24 lg:py-28">
+          <div className="container-x">
+            <ScrollReveal>
+              <SectionHeading
+                eyebrow="Testimonials"
+                title="What local users are saying"
+                description="Example quotes created for interface preview only."
+              />
+            </ScrollReveal>
+
+            <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {testimonials.map((item, index) => (
+                <ScrollReveal key={item.name} delay={index * 80} className="h-full">
+                  <GlassCard as="figure" className="flex h-full flex-col rounded-3xl p-6">
+                    <Quote className="h-7 w-7 text-teal-300/70" />
+                    <div className="mt-4 flex gap-0.5 text-amber-300">
+                      {[0, 1, 2, 3, 4].map((star) => (
+                        <Star key={star} className="h-3.5 w-3.5 fill-current" />
+                      ))}
+                    </div>
+                    <blockquote className="mt-4 flex-1 text-sm leading-6 text-slate-300">
+                      “{item.quote}”
+                    </blockquote>
+                    <figcaption className="mt-6 flex items-center gap-3 border-t border-white/[0.06] pt-5">
+                      <ProfileAvatar name={item.name} tone={item.tone} size="sm" />
+                      <div>
+                        <p className="text-[13px] font-bold text-white">{item.name}</p>
+                        <p className="text-[11px] text-slate-500">{item.role}</p>
+                      </div>
+                    </figcaption>
+                  </GlassCard>
+                </ScrollReveal>
+              ))}
+            </div>
           </div>
         </section>
 
         {/* CTA */}
-        <section className="container-x pb-20 sm:pb-24">
-          <div className="relative overflow-hidden rounded-4xl bg-gradient-to-br from-navy-900 via-navy-800 to-teal-800 px-6 py-14 text-center text-white sm:px-12 sm:py-16">
-            <div className="bg-grid absolute inset-0 opacity-50" aria-hidden="true" />
-            <div className="absolute -right-16 -top-24 h-64 w-64 rounded-full bg-teal-400/20 blur-3xl" />
-            <div className="relative mx-auto max-w-2xl">
-              <span className="pill bg-white/10 text-teal-200 ring-1 ring-inset ring-white/15">
-                Get started today
-              </span>
-              <h2 className="mt-5 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-                Your next opportunity is closer than you think
-              </h2>
-              <p className="mt-4 text-sm leading-7 text-white/60">
-                Join Servana as an employer looking for trusted help, or as a worker ready to find
-                better local opportunities.
-              </p>
-              <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <Button to="/register" size="lg">
-                  Create your account <ArrowRight className="h-4 w-4" />
-                </Button>
-                <Button to="/login" size="lg" variant="light">
-                  Already registered? Login
-                </Button>
+        <section className="relative pb-24 pt-8 sm:pb-28">
+          <div className="container-x">
+            <ScrollReveal>
+              <div className="gradient-border relative overflow-hidden rounded-[2.5rem] bg-[#06111f] px-6 py-14 text-center sm:px-12 sm:py-20">
+                <div
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(700px_300px_at_50%_0%,rgba(45,212,191,0.16),transparent_70%)]"
+                  aria-hidden="true"
+                />
+                <div
+                  className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-teal-400/20 blur-3xl"
+                  aria-hidden="true"
+                />
+                <div className="bg-grid pointer-events-none absolute inset-0 opacity-20" aria-hidden="true" />
+                <div className="relative mx-auto max-w-2xl">
+                  <span className="pill border border-white/10 bg-white/[0.06] text-teal-200">
+                    Get started today
+                  </span>
+                  <h2 className="mt-5 font-display text-3xl font-bold tracking-[-0.02em] text-white text-balance sm:text-4xl">
+                    Your next opportunity is closer than you think
+                  </h2>
+                  <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-slate-300/80">
+                    Join Servana as an employer looking for trusted help, or as a worker ready to find
+                    better local opportunities.
+                  </p>
+                  <div className="mt-8 flex flex-wrap justify-center gap-3">
+                    <Button to="/register" size="lg" variant="premium">
+                      Create your account <ArrowRight className="h-4 w-4" />
+                    </Button>
+                    <Button to="/login" size="lg" variant="glass">
+                      Already registered? Login
+                    </Button>
+                  </div>
+                </div>
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </section>
       </main>
