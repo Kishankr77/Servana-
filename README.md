@@ -203,6 +203,12 @@ node ./node_modules/vite/bin/vite.js --host 0.0.0.0
 
 Build/preview the frontend with `npm run build` and `npm run preview` from `frontend`.
 
+## Validation
+
+- From `frontend/`, run `npm test` for the JavaScript unit tests and `npm run build` for the production build.
+- From `backend/` with the virtual environment active, run `python manage.py check` and `python manage.py test --noinput`. Django creates and drops a separate PostgreSQL test database. Use a local test role with database creation permission rather than a production account.
+- To run the backend query parser tests without a database, use `python manage.py test config.tests`.
+
 ## API Documentation
 
 `GET http://localhost:8000/api/` is a public DRF discovery endpoint listing links to every API section (`health`, `accounts`, `jobs`, `services`, `bookings`, `rentals`, `payments`). Each section is registered under that path, for example `/api/accounts/` and `/api/jobs/`.
