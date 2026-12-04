@@ -35,9 +35,17 @@ function ScrollManager() {
 
   useEffect(() => {
     if (hash) {
-      const target = document.querySelector(hash)
+      const fragment = hash.slice(1)
+      let id = fragment
+      try {
+        id = decodeURIComponent(fragment)
+      } catch {
+        // Invalid percent escapes can still be part of an element ID.
+      }
+      const target = document.getElementById(id)
       if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' })
         return
       }
     }
