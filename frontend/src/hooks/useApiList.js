@@ -18,7 +18,10 @@ export default function useApiList(loader, deps = [], fallback = 'Unable to load
     Promise.resolve()
       .then(loader)
       .then((data) => {
-        if (active) setItems(Array.isArray(data) ? data : data?.results || [])
+        if (active) {
+          const results = Array.isArray(data) ? data : data?.results
+          setItems(Array.isArray(results) ? results : [])
+        }
       })
       .catch((requestError) => {
         if (active) setError(getApiErrorMessage(requestError, fallback))
