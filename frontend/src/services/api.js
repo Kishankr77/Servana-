@@ -1,5 +1,7 @@
 import axios from 'axios'
 
+export { getApiErrorMessage, getApiFieldErrors } from '../utils/apiErrors'
+
 /**
  * Django REST Framework base URL.
  * Set VITE_API_BASE_URL in frontend/.env when the backend runs elsewhere.
@@ -118,50 +120,6 @@ api.interceptors.response.use(
     return Promise.reject(error)
   },
 )
-
-export function getApiErrorMessage(error, fallback = 'Something went wrong. Please try again.') {
-  const data = error?.response?.data
-  if (!data) return error?.message || fallback
-  if (typeof data === 'string') return data
-
-  const firstKey = Object.keys(data)[0]
-  if (!firstKey) return fallback
-  const value = data[firstKey]
-
-  if (typeof value === 'string') return value
-  if (Array.isArray(value)) return value[0] || fallback
-  if (value && typeof value === 'object') {
-    const nestedKey = Object.keys(value)[0]
-    const nested = nestedKey ? value[nestedKey] : null
-    if (typeof nested === 'string') return nested
-    if (Array.isArray(nested)) return nested[0] || fallback
-  }
-
-  return fallback
-}
-
-export function getApiFieldErrors(error) {
-  const data = error?.response?.data
-  if (!data || typeof data !== 'object' || Array.isArray(data)) return {}
-
-  const result = {}
-  Object.entries(data).forEach(([key, value]) => {
-    if (key === 'detail' || key === 'non_field_errors') return
-
-    if (typeof value === 'string') {
-      result[key] = value
-    } else if (Array.isArray(value)) {
-      result[key] = value[0]
-    } else if (value && typeof value === 'object') {
-      const nestedKey = Object.keys(value)[0]
-      const nested = nestedKey ? value[nestedKey] : null
-      if (typeof nested === 'string') result[key] = nested
-      else if (Array.isArray(nested)) result[key] = nested[0]
-    }
-  })
-
-  return result
-}
 
 function storeAuthResponse(data) {
   setAccessToken(data?.access)
